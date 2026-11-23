@@ -61,7 +61,7 @@
       vars:
         # Target host and MAC address of its NIC (required to send the magic packet).
         waker_target_host: "ai.local"
-        waker_target_mac: "A0:36:9F:5B:38:02"
+        waker_target_mac: "F4:6D:04:65:EC:59"
     - role: netbsd-hue-plugs
       tags: ["service", "netbsd-hue-plugs"]
       vars:
@@ -124,6 +124,13 @@
           - name: "rockrobo"
             domain: "rockrobo.kakwalab.ovh"
             upstream: "http://rockrobo.local/"
+            ssl_verify: true
+            auth_enabled: true
+            auth_user: "kakwa"
+            auth_password: "{{ vault_proxy_password | default(lookup('password', './proxy.password.txt chars=ascii_letters,digits length=16')) }}"
+          - name: "kvm"
+            domain: "kvm.kakwalab.ovh"
+            upstream: "https://kvm.local:8006/"
             ssl_verify: true
             auth_enabled: true
             auth_user: "kakwa"
