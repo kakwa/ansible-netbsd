@@ -1,0 +1,7 @@
+playbooks:
+  - name: backups
+    playbook: ./inventory/inventory.yml
+    inventory: 'sun.kakwalab.ovh,'
+    options:
+      user: kakwa
+      become: true
