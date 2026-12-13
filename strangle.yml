@@ -1,6 +1,6 @@
 playbooks:
-  - name: backups
-    playbook: ./inventory/inventory.yml
+  - name: sun-v100
+    playbook: netbsd-kakwa.yml
     inventory: 'sun.kakwalab.ovh,'
     options:
       user: kakwa
